@@ -1761,6 +1761,9 @@ async function gerarDias() {
         <div class="dia-mes">${nomeMes}</div>
         <div class="dia-chegada-label">Por ordem<br>de chegada</div>
       `;
+      card.onclick = () => {
+        alert("Aos sábados atendemos por ordem de chegada 😊 Apareça quando quiser, sem precisar agendar!");
+      };
       diasContainer.appendChild(card);
     } else {
       card.className = "dia-card";
