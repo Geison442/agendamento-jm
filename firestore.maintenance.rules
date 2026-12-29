@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Janela de virada: nega inclusive sessões administrativas já autenticadas.
+    // Credenciais IAM/Admin SDK não são controladas por estas regras.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

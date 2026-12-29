@@ -488,18 +488,6 @@ input[type="text"]::placeholder { color: #444; }
 }
 
 /* ── VAGAS DISPONÍVEIS ── */
-#vagasInfo {
-  display: none;
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-#vagasInfo.verde   { color: var(--verde-claro); }
-#vagasInfo.amarelo { color: #f59e0b; }
-#vagasInfo.vermelho{ color: #ef4444; }
 
 /* ── DIA FECHADO ── */
 .dia-card.fechado {
@@ -549,14 +537,6 @@ input[type="text"]::placeholder { color: #444; }
 }
 
 /* ── LOADING ── */
-#loadingHoras {
-  display: none;
-  color: var(--verde-claro);
-  font-size: 13px;
-  margin-bottom: 14px;
-  text-align: center;
-  animation: blink 1.4s infinite;
-}
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
@@ -564,17 +544,6 @@ input[type="text"]::placeholder { color: #444; }
 }
 
 /* ── ALL OCCUPIED MSG ── */
-#msgEsgotado {
-  display: none;
-  background: #140000;
-  border: 1px solid #ff4d4d33;
-  color: #ff6b6b;
-  padding: 16px;
-  border-radius: 6px;
-  text-align: center;
-  font-size: 14px;
-  margin-bottom: 16px;
-}
 
 /* ── WHATSAPP BUTTON ── */
 .whatsapp {
@@ -697,12 +666,6 @@ input[type="text"]::placeholder { color: #444; }
 }
 
 /* ── SUCCESS SCREEN ── */
-#telaSuccesso {
-  display: none;
-  animation: scaleIn .35s ease;
-  text-align: center;
-  padding: 30px 0 10px;
-}
 
 @keyframes scaleIn {
   from { opacity: 0; transform: scale(0.9); }
@@ -960,1488 +923,361 @@ footer:hover .btn-gear { opacity: 0.3; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── MODAL LOGIN ADMIN ── */
-#modalAdminLogin {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.9);
-  z-index: 300;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-#modalAdminLogin.open { display: flex; }
-
-.admin-login-box {
-  background: #111;
-  border: 1.5px solid #2a2a2a;
-  border-radius: 18px;
-  padding: 30px 24px;
-  width: 100%;
-  max-width: 360px;
-  position: relative;
-}
-.admin-login-box h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  color: #f5f5f5;
-  margin-bottom: 22px;
-}
-.admin-login-err {
-  display: none;
-  font-size: 13px;
-  color: #ff6b6b;
-  background: #140000;
-  border: 1px solid #ff4d4d33;
-  border-radius: 8px;
-  padding: 10px 12px;
-  margin-top: 12px;
-  text-align: center;
-}
-
-/* ── PAINEL ADMIN ── */
-#adminPanel {
-  display: none;
-  min-height: 100vh;
-  background: #050505;
-}
-
-.admin-header {
-  background: #000;
-  border-bottom: 2px solid #2e7d32;
-  padding: 14px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.admin-header-brand { display: flex; flex-direction: column; gap: 2px; }
-.admin-header-sub   { font-size: 10px; color: #c9a84c; letter-spacing: 2px; text-transform: uppercase; font-family: 'Inter', sans-serif; }
-.admin-header-title { font-size: 17px; font-weight: 700; color: #f5f5f5; font-family: 'Inter', sans-serif; letter-spacing: 0.3px; }
-
-.btn-sair {
-  padding: 7px 14px;
-  border: 1px solid #333;
-  border-radius: 8px;
-  background: transparent;
-  color: #666;
-  font-size: 12px;
-  font-family: 'Inter', sans-serif;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.btn-sair:hover { border-color: #ef4444; color: #ef4444; }
-
-.admin-tabs {
-  display: flex;
-  background: #0d0d0d;
-  border-bottom: 1px solid #1a1a1a;
-  padding: 0 16px;
-  overflow-x: auto;
-}
-.admin-tab {
-  padding: 13px 16px;
-  font-size: 12px;
-  font-weight: 600;
-  font-family: 'Inter', sans-serif;
-  color: #555;
-  cursor: pointer;
-  border: none;
-  border-bottom: 3px solid transparent;
-  background: none;
-  white-space: nowrap;
-  transition: all 0.2s;
-  letter-spacing: 0.3px;
-}
-.admin-tab:hover  { color: #aaa; }
-.admin-tab.active { color: #fff; border-bottom-color: #4caf50; }
-
-.admin-content { padding: 22px 20px; max-width: 700px; margin: 0 auto; }
-.admin-aba        { display: none; }
-.admin-aba.active { display: block; }
-
-.admin-date-label {
-  display: block;
-  font-size: 11px;
-  color: #888;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-}
-.admin-date-row {
-  margin-bottom: 20px;
-}
-.admin-date-row input[type="date"] {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1.5px solid #2a2a2a;
-  background: #111;
-  color: #f5f5f5;
-  font-size: 14px;
-  font-family: 'Inter', sans-serif;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.admin-date-row input[type="date"]:focus { border-color: #4caf50; }
-.admin-date-row input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.4); }
-
-.admin-contador {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 18px;
-  flex-wrap: wrap;
-}
-.admin-badge-agend {
-  background: #0a2010;
-  color: #4caf50;
-  border: 1px solid #2e7d32;
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-size: 12px;
-  font-weight: 700;
-  font-family: 'Inter', sans-serif;
-}
-.admin-badge-total {
-  background: #1a1500;
-  color: #c9a84c;
-  border: 1px solid #5a4500;
-  border-radius: 20px;
-  padding: 6px 14px;
-  font-size: 12px;
-  font-weight: 700;
-  font-family: 'Inter', sans-serif;
-}
-
-.agend-card {
-  background: #0f0f0f;
-  border: 1px solid #1a1a1a;
-  border-left: 3px solid #2e7d32;
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 12px;
-  animation: fadeUp .25s ease;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.5);
-}
-.agend-card-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.agend-hora {
-  font-size: 22px;
-  font-weight: 700;
-  color: #fff;
-  line-height: 1;
-  font-family: 'Inter', sans-serif;
-}
-.agend-badge-dia {
-  font-size: 11px;
-  font-weight: 700;
-  color: #4caf50;
-  background: #0a2010;
-  border-radius: 6px;
-  padding: 3px 8px;
-  letter-spacing: 0.5px;
-}
-.agend-nome {
-  font-size: 14px;
-  font-weight: 600;
-  color: #f5f5f5;
-  margin-bottom: 5px;
-}
-.agend-servicos {
-  font-size: 12px;
-  color: #aaa;
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-.agend-card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 10px;
-  border-top: 1px solid #1a1a1a;
-}
-.agend-total { font-size: 14px; font-weight: 700; color: #c9a84c; }
-
-.btn-cancel-agend {
-  padding: 6px 12px;
-  border: 1px solid #7f1d1d;
-  border-radius: 8px;
-  background: #1a0000;
-  color: #fca5a5;
-  font-size: 12px;
-  font-weight: 600;
-  font-family: 'Inter', sans-serif;
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-.btn-cancel-agend:hover { background: #7f1d1d; color: #fff; }
-
-.admin-vazio {
-  text-align: center;
-  padding: 48px 0 32px;
-}
-.admin-vazio-icon   { font-size: 40px; display: block; margin-bottom: 14px; opacity: 0.5; }
-.admin-vazio-texto  { color: #444; font-size: 14px; margin-bottom: 6px; }
-.admin-vazio-sub    { color: #333; font-size: 12px; }
-
-.admin-loading { text-align: center; color: #4caf50; font-size: 13px; padding: 20px 0; animation: blink 1.4s infinite; }
-
-.folga-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-.folga-form input {
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1.5px solid #1f1f1f;
-  background: #111;
-  color: #f5f5f5;
-  font-size: 14px;
-  font-family: 'Inter', sans-serif;
-  outline: none;
-  transition: border-color 0.2s;
-  width: 100%;
-}
-.folga-form input:focus { border-color: #4caf50; }
-.folga-form input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.5); }
-
-.folga-item {
-  background: #111;
-  border: 1.5px solid #1f1f1f;
-  border-radius: 12px;
-  padding: 14px 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-  animation: fadeUp .25s ease;
-}
-.folga-item-info { flex: 1; }
-.folga-data   { font-size: 14px; font-weight: 600; color: #f5f5f5; }
-.folga-motivo { font-size: 12px; color: #888; margin-top: 2px; }
-
-.admin-hora-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 4px;
-}
-.admin-hora-card {
-  border-radius: 12px;
-  border: 1.5px solid #1f1f1f;
-  padding: 14px 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: 'Inter', sans-serif;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  background: #111;
-  color: #f5f5f5;
-  gap: 4px;
-  user-select: none;
-}
-.admin-hora-card:hover:not(.com-agendamento) { background: #1a1a1a; border-color: #2e7d32; }
-.admin-hora-card.bloqueado {
-  background: #1a0000;
-  border-color: #7f1d1d;
-  color: #fca5a5;
-}
-.admin-hora-card.bloqueado:hover { background: #2a0000; }
-.admin-hora-card.com-agendamento {
-  background: #0d0d0d;
-  border-color: #1a1a1a;
-  color: #333;
-  cursor: not-allowed;
-}
-.admin-hora-card .admin-hora-sub { font-size: 10px; font-weight: 400; }
+.agenda-back { display: block; margin-top: 12px; width: 100%; }
+.agenda-back[hidden] { display: none; }
+.agenda-whats { display: block; text-align: center; text-decoration: none; }
+.comprovante-card label { display: block; margin-bottom: 8px; }
+.comprovante-card p, .cancel-help { font-size: 13px; color: var(--texto-sec); margin: 8px 0; }
+.catalog-section { margin-block: 16px; }
+.catalog-heading { font-size: 16px; color: var(--dourado); margin-bottom: 8px; }
+.catalog-duration { font-size: 13px; color: var(--texto-sec); overflow-wrap: anywhere; }
+#catalogoStatus:empty { display: none; }
 </style>
+<link rel="stylesheet" href="./frontend/theme.css">
+<link rel="stylesheet" href="./frontend/booking.css">
+<link rel="stylesheet" href="./frontend/admin.css">
 </head>
 
 <body>
 
-<header>
-  <div class="header-logo">💈</div>
-  <div class="header-nome">
-    <span class="header-jm">JM</span>
-    <span class="header-barbearia">BARBEARIA</span>
-  </div>
-  <div class="header-sub">Agende seu horário</div>
-</header>
-
-<!-- PROGRESS -->
-<div class="progress-bar">
-  <div class="progress-steps">
-    <div class="prog-step active" id="prog1">
-      <div class="circle">1</div>
-      <div class="label">Nome</div>
+<div id="publicBooking" class="jm">
+  <a class="jm-skip" href="#bookingMain">Ir para o agendamento</a>
+  <header class="jm-header">
+    <div class="jm-frame jm-header-inner">
+      <a class="jm-wordmark" href="./" id="jmHome" aria-label="JM Barbearia, início do agendamento">
+        <svg class="jm-brand-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="25" r="4"/><circle cx="25" cy="25" r="4"/><path d="m10 22 17-19-7 13M22 22 5 3l7 13"/></svg>
+        <span>JM <span class="jm-wordmark-detail">Barbearia</span></span>
+      </a>
+      <nav class="jm-header-nav" aria-label="Navegação principal"><a href="#publicBooking">Início</a><a href="#step1" id="navServicos">Serviços</a><a href="#bookingMain" id="navAgendar" class="jm-header-book">Agendar</a><a href="#jmContato">Contato</a></nav>
+      <a href="#modalCancelamento" class="jm-button jm-button-text" id="linkCancelar">Cancelar reserva</a>
     </div>
-    <div class="prog-connector" id="conn1"></div>
-    <div class="prog-step" id="prog2">
-      <div class="circle">2</div>
-      <div class="label">Serviço</div>
-    </div>
-    <div class="prog-connector" id="conn2"></div>
-    <div class="prog-step" id="prog3">
-      <div class="circle">3</div>
-      <div class="label">Dia</div>
-    </div>
-    <div class="prog-connector" id="conn3"></div>
-    <div class="prog-step" id="prog4">
-      <div class="circle">4</div>
-      <div class="label">Horário</div>
-    </div>
-  </div>
-</div>
-
-<div class="container">
-
-  <!-- STEP 1 — NOME -->
-  <div class="step active" id="step1">
-    <h2>Olá! Qual é o seu nome?</h2>
-    <input type="text" id="nome" placeholder="Nome e sobrenome" />
-    <button class="continuar" id="btnStep1">Continuar →</button>
-  </div>
-
-  <!-- STEP 2 — SERVIÇOS -->
-  <div class="step" id="step2">
-    <h2 id="tituloServicos">Escolha seus serviços</h2>
-    <div class="services-grid">
-      <div class="card" data-service="Corte" data-price="25">
-        <div class="card-icon">✂️</div>
-        <div class="card-name">Corte</div>
-        <div class="card-price">R$25</div>
-      </div>
-      <div class="card" data-service="Corte Social" data-price="20">
-        <div class="card-icon">💈</div>
-        <div class="card-name">Corte Social</div>
-        <div class="card-price">R$20</div>
-      </div>
-      <div class="card" data-service="Corte + Cavanhaque" data-price="30">
-        <div class="card-icon">✂️</div>
-        <div class="card-name">Corte + Cavanhaque</div>
-        <div class="card-price">R$30</div>
-      </div>
-      <div class="card" data-service="Corte + Barba" data-price="40">
-        <div class="card-icon">🪒</div>
-        <div class="card-name">Corte + Barba</div>
-        <div class="card-price">R$40</div>
-      </div>
-      <div class="card" data-service="Corte + Pigmentação" data-price="45">
-        <div class="card-icon">🎨</div>
-        <div class="card-name">Corte + Pigmentação</div>
-        <div class="card-price">R$45</div>
-      </div>
-      <div class="card" data-service="Barba" data-price="15">
-        <div class="card-icon">🪒</div>
-        <div class="card-name">Barba</div>
-        <div class="card-price">R$15</div>
-      </div>
-      <div class="card" data-service="Sobrancelha" data-price="5">
-        <div class="card-icon">👁️</div>
-        <div class="card-name">Sobrancelha</div>
-        <div class="card-price">R$5</div>
-      </div>
-      <div class="card" data-service="Pezinho" data-price="5">
-        <div class="card-icon">🦶</div>
-        <div class="card-name">Pezinho</div>
-        <div class="card-price">R$5</div>
-      </div>
-    </div>
-    <div class="total-bar">
-      <span class="total-label">Total selecionado</span>
-      <span class="total-value" id="totalValor">R$0</span>
-    </div>
-    <button class="continuar" id="btnStep2">Continuar →</button>
-  </div>
-
-  <!-- STEP 3 — DIA -->
-  <div class="step" id="step3">
-    <h2>Escolha o melhor dia</h2>
-    <div class="dias-grid" id="dias"></div>
-    <div class="aviso-sabado" id="avisoSabado">🪒 Sábados: atendimento presencial por ordem de chegada até 16h</div>
-    <button class="continuar" id="btnStep3">Continuar →</button>
-  </div>
-
-  <!-- STEP 4 — HORÁRIO -->
-  <div class="step" id="step4">
-    <h2>Qual horário funciona pra você?</h2>
-    <div id="loadingHoras">⏳ Verificando horários disponíveis...</div>
-    <div id="msgEsgotado">⚠️ Todos os horários para este dia já foram marcados. Por favor, escolha outro dia.</div>
-    <div id="vagasInfo"></div>
-    <div class="horas-grid" id="containerHoras"></div>
-    <button class="whatsapp" id="btnAgendar" disabled>📱 Agendar pelo WhatsApp</button>
-
-    <!-- RESUMO ANTES DE CONFIRMAR -->
-    <div id="resumoCard">
-      <div class="resumo-titulo">Confirme seu agendamento</div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Nome</span>
-        <span class="resumo-valor" id="resumoNome"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Serviços</span>
-        <span class="resumo-valor" id="resumoServicos"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Dia</span>
-        <span class="resumo-valor" id="resumoDia"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Horário</span>
-        <span class="resumo-valor" id="resumoHorario"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Total</span>
-        <span class="resumo-valor resumo-total-valor" id="resumoTotal"></span>
-      </div>
-      <div class="resumo-btns">
-        <button class="btn-voltar" id="btnVoltarResumo">← Voltar e ajustar</button>
-        <button class="btn-confirmar" id="btnConfirmar">Confirmar e ir ao WhatsApp ✅</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TELA DE SUCESSO PÓS-AGENDAMENTO -->
-  <div id="telaSuccesso">
-    <span class="sucesso-icone">✅</span>
-    <div class="sucesso-titulo">AGENDADO!</div>
-    <div class="sucesso-subtexto">Você será redirecionado ao WhatsApp<br>para finalizar.</div>
-    <div class="sucesso-card">
-      <div class="resumo-linha">
-        <span class="resumo-label">Nome</span>
-        <span class="resumo-valor" id="sucessoNome"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Serviços</span>
-        <span class="resumo-valor" id="sucessoServicos"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Dia</span>
-        <span class="resumo-valor" id="sucessoDia"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Horário</span>
-        <span class="resumo-valor" id="sucessoHorario"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Total</span>
-        <span class="resumo-valor resumo-total-valor" id="sucessoTotal"></span>
-      </div>
-    </div>
-    <button class="btn-novo" onclick="location.reload()">+ Novo agendamento</button>
-  </div>
-
-</div>
-
-<!-- MODAL CANCELAMENTO -->
-<div class="modal-overlay" id="modalCancelamento">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3>Cancelar agendamento</h3>
-      <button class="modal-close" id="btnFecharModal">✕</button>
-    </div>
-
-    <div class="modal-field">
-      <label>Nome completo</label>
-      <input type="text" id="cancelNome" placeholder="Como você se agendou" />
-    </div>
-    <div class="modal-field">
-      <label>Horário</label>
-      <select id="cancelHorario"></select>
-    </div>
-    <div class="modal-field">
-      <label>Dia</label>
-      <select id="cancelDia"></select>
-    </div>
-
-    <button class="btn-buscar" id="btnBuscarAgendamento">Buscar agendamento</button>
-
-    <div class="cancel-msg" id="cancelMsg"></div>
-
-    <div class="cancel-result" id="cancelResult">
-      <div class="resumo-linha">
-        <span class="resumo-label">Nome</span>
-        <span class="resumo-valor" id="cancelResNome"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Serviços</span>
-        <span class="resumo-valor" id="cancelResServicos"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Dia</span>
-        <span class="resumo-valor" id="cancelResDia"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Horário</span>
-        <span class="resumo-valor" id="cancelResHorario"></span>
-      </div>
-      <div class="resumo-linha">
-        <span class="resumo-label">Total</span>
-        <span class="resumo-valor resumo-total-valor" id="cancelResTotal"></span>
-      </div>
-      <button class="btn-cancelar-conf" id="btnConfirmarCancelamento">Confirmar cancelamento</button>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <div class="footer-marca">JM BARBEARIA · © 2025</div>
-  <div class="footer-slogan">Estilo que fala por você</div>
-  <div class="footer-links">
-    <a href="#" id="linkCancelar">Cancelar agendamento</a>
-    &nbsp;·&nbsp;
-    <button class="btn-gear" id="btnAdminGear" title="Painel Admin">⚙</button>
-  </div>
-</footer>
-
-<!-- MODAL LOGIN ADMIN -->
-<div id="modalAdminLogin">
-  <div class="admin-login-box">
-    <button class="modal-close" id="btnFecharLogin" style="position:absolute;top:16px;right:16px;">✕</button>
-    <h3>⚙ Acesso Admin</h3>
-    <div class="modal-field">
-      <label>E-mail</label>
-      <input type="email" id="adminEmail" placeholder="admin@email.com" />
-    </div>
-    <div class="modal-field" style="margin-top:12px;">
-      <label>Senha</label>
-      <input type="password" id="adminSenha" placeholder="••••••••" />
-    </div>
-    <button class="btn-buscar" id="btnAdminEntrar" style="margin-top:16px;">Entrar</button>
-    <div class="admin-login-err" id="adminLoginErr">E-mail ou senha incorretos.</div>
-  </div>
-</div>
-
-<!-- PAINEL ADMIN -->
-<div id="adminPanel">
-  <div class="admin-header">
-    <div class="admin-header-brand">
-      <span class="admin-header-sub">JM Barbearia</span>
-      <span class="admin-header-title">Painel Admin</span>
-    </div>
-    <button class="btn-sair" id="btnAdminSair">Sair</button>
-  </div>
-  <div class="admin-tabs">
-    <button class="admin-tab active" data-aba="agendamentos">Agendamentos</button>
-    <button class="admin-tab" data-aba="bloqueios">Bloquear Horários</button>
-    <button class="admin-tab" data-aba="folgas">Dias de Folga</button>
-  </div>
-  <div class="admin-content">
-
-    <!-- ABA 1 — AGENDAMENTOS -->
-    <div class="admin-aba active" id="abaAgendamentos">
-      <div class="admin-date-row">
-        <label class="admin-date-label">Selecionar data:</label>
-        <input type="date" id="adminDataFiltro" />
-      </div>
-      <div class="admin-contador" id="adminContador" style="display:none;"></div>
-      <div id="adminListaAgendamentos"></div>
-    </div>
-
-    <!-- ABA 2 — BLOQUEAR HORÁRIOS -->
-    <div class="admin-aba" id="abaBloqueios">
-      <div class="admin-date-row">
-        <input type="date" id="adminDataBloqueio" />
-      </div>
-      <div id="adminBloqueioInfo" style="font-size:12px;color:#555;margin-bottom:14px;display:none;">
-        Clique para <span style="color:#4caf50">bloquear</span> um horário livre &nbsp;·&nbsp;
-        Clique em <span style="color:#fca5a5">🔒 bloqueado</span> para desbloquear &nbsp;·&nbsp;
-        <span style="color:#333">Cinza</span> = agendamento de cliente
-      </div>
-      <div id="adminBloqueioGrid" class="admin-hora-grid"></div>
-    </div>
-
-    <!-- ABA 3 — DIAS DE FOLGA -->
-    <div class="admin-aba" id="abaFolgas">
-      <div class="folga-form">
-        <input type="date" id="folgaData" />
-        <input type="text" id="folgaMotivo" placeholder="Motivo (ex: Feriado, Férias)" style="font-size:14px;" />
-        <button class="btn-buscar" id="btnAdicionarFolga">Adicionar folga</button>
-      </div>
-      <div id="folgaLista"></div>
-    </div>
-
-  </div>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCVUmJ6w44XKuINSEyl62F7PkhoN6JAVG4",
-  authDomain: "jmbarbearia-efe18.firebaseapp.com",
-  projectId: "jmbarbearia-efe18",
-  storageBucket: "jmbarbearia-efe18.firebasestorage.app",
-  messagingSenderId: "787951187504",
-  appId: "1:787951187504:web:3e02b2848abd9dfdda9ff5"
-};
-
-const app  = initializeApp(firebaseConfig);
-const db   = getFirestore(app);
-const auth = getAuth(app);
-
-let nome = "", servicos = [], total = 0, dia = "", horario = "";
-let stepAtual = 1;
-
-// ── STEP TRANSITIONS ──
-function transitionToStep(n) {
-  if (n === stepAtual) return;
-  const oldStep  = document.getElementById("step" + stepAtual);
-  const newStep  = document.getElementById("step" + n);
-  const entryCls = n > stepAtual ? "entering-fwd" : "entering-back";
-
-  oldStep.classList.add("exiting");
-  oldStep.addEventListener("animationend", () => {
-    oldStep.classList.remove("active", "exiting");
-  }, { once: true });
-
-  newStep.classList.add("active", entryCls);
-  newStep.addEventListener("animationend", () => {
-    newStep.classList.remove(entryCls);
-  }, { once: true });
-
-  stepAtual = n;
-  updateProgress(n);
-}
-
-// ── PROGRESS INDICATOR ──
-function updateProgress(step) {
-  for (let i = 1; i <= 4; i++) {
-    const el = document.getElementById("prog" + i);
-    el.classList.remove("active", "done");
-    if      (i < step)  el.classList.add("done");
-    else if (i === step) el.classList.add("active");
-  }
-  for (let i = 1; i <= 3; i++) {
-    document.getElementById("conn" + i).classList.toggle("done", i < step);
-  }
-}
-
-// ── HOUR SLOTS (09:00 – 21:00, 1h interval) ──
-const HORAS = [];
-for (let h = 9; h <= 21; h++) {
-  HORAS.push(h.toString().padStart(2, "0") + ":00");
-}
-
-function renderHoras(ocupados = []) {
-  const container = document.getElementById("containerHoras");
-  container.innerHTML = "";
-  horario = "";
-  document.getElementById("btnAgendar").disabled = true;
-
-  HORAS.forEach(h => {
-    const card = document.createElement("div");
-    card.className = "hora-card";
-    card.setAttribute("data-time", h);
-    card.textContent = h;
-
-    if (ocupados.includes(h)) {
-      card.classList.add("occupied");
-    } else {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".hora-card:not(.occupied)").forEach(c => c.classList.remove("active"));
-        card.classList.add("active");
-        horario = h;
-        document.getElementById("btnAgendar").disabled = false;
-      });
-    }
-    container.appendChild(card);
-  });
-}
-
-// ── FILTER OCCUPIED SLOTS ──
-async function filtrarHorariosOcupados(diaEscolhido) {
-  const loader   = document.getElementById("loadingHoras");
-  const msgErro  = document.getElementById("msgEsgotado");
-
-  loader.style.display  = "block";
-  msgErro.style.display = "none";
-
-  renderHoras([]);
-
-  try {
-    const [snapAgend, snapBloq] = await Promise.all([
-      getDocs(query(collection(db, "agendamento"), where("dia", "==", diaEscolhido))),
-      getDocs(query(collection(db, "bloqueios"),   where("dia", "==", diaEscolhido)))
-    ]);
-
-    const ocupados = [];
-    snapAgend.forEach(d => { ocupados.push(d.data().horario); });
-    snapBloq.forEach(d  => { if (!ocupados.includes(d.data().horario)) ocupados.push(d.data().horario); });
-
-    renderHoras(ocupados);
-
-    const disponiveis = HORAS.length - ocupados.length;
-    const vagasEl = document.getElementById("vagasInfo");
-    if (disponiveis > 0) {
-      vagasEl.textContent = disponiveis + " horário" + (disponiveis !== 1 ? "s" : "") + " disponível" + (disponiveis !== 1 ? "s" : "") + " neste dia";
-      vagasEl.className = disponiveis >= 5 ? "verde" : disponiveis >= 2 ? "amarelo" : "vermelho";
-      vagasEl.style.display = "block";
-    } else {
-      vagasEl.style.display = "none";
-      msgErro.style.display = "block";
-    }
-  } catch (e) {
-    console.error(e);
-  }
-
-  loader.style.display = "none";
-}
-
-// ── DAYS GENERATION (SEG–SAB, 7 dias) ──
-const diasSemana = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SAB"];
-const meses      = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-
-async function gerarDias() {
-  const diasContainer = document.getElementById("dias");
-  diasContainer.innerHTML = "";
-
-  // Pré-carrega dias de folga (Map: dataStr → motivo)
-  const folgasMap = {};
-  try {
-    const snapFolgas = await getDocs(collection(db, "folgas"));
-    snapFolgas.forEach(d => { folgasMap[d.data().data] = d.data().motivo; });
-  } catch(e) { console.error(e); }
-
-  let agora = new Date();
-  let utc   = agora.getTime() + (agora.getTimezoneOffset() * 60000);
-  let data  = new Date(utc + (3600000 * -3));
-
-  let temSabado = false;
-  let daysChecked = 0;
-
-  while (diasContainer.children.length < 5 && daysChecked < 14) {
-    const d = data.getDay();
-    daysChecked++;
-
-    // Pula domingo e segunda
-    if (d === 0 || d === 1) {
-      data.setDate(data.getDate() + 1);
-      continue;
-    }
-
-    const card    = document.createElement("div");
-    const numDia  = data.getDate();
-    const numMes  = data.getMonth() + 1;
-    const numAno  = data.getFullYear();
-    const nomeDia = diasSemana[d];
-    const nomeMes = meses[data.getMonth()];
-    const dataStringCompleta = `${nomeDia} ${numDia}/${numMes}/${numAno}`;
-
-    if (folgasMap[dataStringCompleta]) {
-      card.className = "dia-card fechado";
-      card.innerHTML = `
-        <div class="dia-nome">${nomeDia}</div>
-        <div class="dia-num">${numDia}</div>
-        <div class="dia-mes">${nomeMes}</div>
-        <div class="dia-fechado-label">${folgasMap[dataStringCompleta]}</div>
-      `;
-      diasContainer.appendChild(card);
-    } else if (d === 6) {
-      temSabado = true;
-      card.className = "dia-card sabado";
-      card.innerHTML = `
-        <div class="dia-nome">${nomeDia}</div>
-        <div class="dia-num">${numDia}</div>
-        <div class="dia-mes">${nomeMes}</div>
-        <div class="dia-chegada-label">Por ordem<br>de chegada</div>
-      `;
-      card.onclick = () => {
-        alert("Aos sábados atendemos por ordem de chegada 😊 Apareça quando quiser, sem precisar agendar!");
-      };
-      diasContainer.appendChild(card);
-    } else {
-      card.className = "dia-card";
-      card.innerHTML = `
-        <div class="dia-nome">${nomeDia}</div>
-        <div class="dia-num">${numDia}</div>
-        <div class="dia-mes">${nomeMes}</div>
-      `;
-      card.onclick = async () => {
-        document.querySelectorAll(".dia-card:not(.fechado):not(.sabado)").forEach(c => c.classList.remove("active"));
-        card.classList.add("active");
-        dia = dataStringCompleta;
-        await filtrarHorariosOcupados(dia);
-      };
-      diasContainer.appendChild(card);
-    }
-    data.setDate(data.getDate() + 1);
-  }
-
-  document.getElementById("avisoSabado").style.display = temSabado ? "block" : "none";
-}
-gerarDias();
-
-// ── SERVICES SELECTION ──
-document.querySelectorAll(".card").forEach(card => {
-  card.addEventListener("click", () => {
-    card.classList.toggle("active");
-    const nomeS = card.getAttribute("data-service");
-    const preco = parseInt(card.getAttribute("data-price"));
-    const index = servicos.findIndex(s => s.nome === nomeS);
-    if (index > -1) { servicos.splice(index, 1); total -= preco; }
-    else            { servicos.push({ nome: nomeS, preco }); total += preco; }
-    document.getElementById("totalValor").textContent = "R$" + total;
-  });
-});
-
-// ── NAVIGATION ──
-window.nextStep = (n) => {
-  if (n === 2) {
-    nome = document.getElementById("nome").value.trim();
-    if (!nome) { alert("Digite seu nome"); return; }
-    document.getElementById("tituloServicos").innerText =
-      `Olá, ${nome.split(" ")[0]}! Escolha seus serviços`;
-  }
-  if (n === 3 && servicos.length === 0) {
-    alert("Selecione ao menos um serviço"); return;
-  }
-  if (n === 4 && !dia) {
-    alert("Selecione um dia"); return;
-  }
-  transitionToStep(n);
-};
-
-// ── MOSTRAR RESUMO (ao clicar em "Agendar pelo WhatsApp") ──
-function mostrarResumo() {
-  const nomesSvc = servicos.map(s => s.nome).join(", ");
-  document.getElementById("resumoNome").textContent    = nome;
-  document.getElementById("resumoServicos").textContent = nomesSvc;
-  document.getElementById("resumoDia").textContent     = dia;
-  document.getElementById("resumoHorario").textContent = horario;
-  document.getElementById("resumoTotal").textContent   = "R$" + total;
-
-  document.getElementById("btnAgendar").style.display  = "none";
-  document.getElementById("containerHoras").style.display = "none";
-  document.getElementById("resumoCard").style.display  = "block";
-}
-
-document.getElementById("btnVoltarResumo").onclick = () => {
-  document.getElementById("resumoCard").style.display      = "none";
-  document.getElementById("containerHoras").style.display  = "grid";
-  document.getElementById("btnAgendar").style.display      = "block";
-};
-
-// ── COOLDOWN BOTÃO CONFIRMAR ──
-function cooldownConfirmar(btn, textoFinal) {
-  btn.disabled = true;
-  let seg = 3;
-  btn.textContent = "Aguarde " + seg + "s...";
-  const iv = setInterval(() => {
-    seg--;
-    if (seg <= 0) {
-      clearInterval(iv);
-      btn.textContent = textoFinal;
-      btn.disabled    = false;
-    } else {
-      btn.textContent = "Aguarde " + seg + "s...";
-    }
-  }, 1000);
-}
-
-// ── SEND WHATSAPP ──
-async function sendWhats() {
-  if (!dia || !horario || servicos.length === 0) {
-    alert("Selecione os serviços, o dia e o horário.");
-    return;
-  }
-
-  const btnConfirmar = document.getElementById("btnConfirmar");
-  btnConfirmar.textContent = "⏳ Validando...";
-  btnConfirmar.disabled    = true;
-
-  try {
-    // Anti-spam: mesmo cliente no mesmo dia
-    const qSpam   = query(collection(db, "agendamento"), where("cliente", "==", nome), where("dia", "==", dia));
-    const snapSpam = await getDocs(qSpam);
-    if (!snapSpam.empty) {
-      alert("Você já possui um agendamento para este dia.");
-      cooldownConfirmar(btnConfirmar, "Confirmar e ir ao WhatsApp ✅");
-      return;
-    }
-
-    const q    = query(collection(db, "agendamento"), where("dia", "==", dia), where("horario", "==", horario));
-    const snap = await getDocs(q);
-
-    if (!snap.empty) {
-      alert("⚠️ Ops! Alguém acabou de reservar este horário. Por favor, escolha outro.");
-      cooldownConfirmar(btnConfirmar, "Confirmar e ir ao WhatsApp ✅");
-      document.getElementById("resumoCard").style.display     = "none";
-      document.getElementById("containerHoras").style.display = "grid";
-      document.getElementById("btnAgendar").style.display     = "block";
-      document.getElementById("btnAgendar").disabled          = true;
-      await filtrarHorariosOcupados(dia);
-      return;
-    }
-
-    const ip_hash = btoa(navigator.userAgent + dia).slice(0, 16);
-
-    await addDoc(collection(db, "agendamento"), {
-      cliente:     nome,
-      servicos:    servicos,
-      dia:         dia,
-      horario:     horario,
-      total:       total,
-      ip_hash:     ip_hash,
-      dataCriacao: new Date()
-    });
-
-    // Preenche tela de sucesso
-    const nomesSvc = servicos.map(s => s.nome).join(", ");
-    document.getElementById("sucessoNome").textContent     = nome;
-    document.getElementById("sucessoServicos").textContent = nomesSvc;
-    document.getElementById("sucessoDia").textContent      = dia;
-    document.getElementById("sucessoHorario").textContent  = horario;
-    document.getElementById("sucessoTotal").textContent    = "R$" + total;
-
-    // Esconde steps e progress, exibe tela de sucesso
-    document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
-    document.querySelector(".progress-bar").style.display = "none";
-    document.getElementById("telaSuccesso").style.display = "block";
-
-    // Abre WhatsApp após 2.5s
-    const lista = servicos.map(s => `- ${s.nome}`).join("\n");
-    const texto = `Horário agendado ✅️\n\nNome: ${nome}\nServiços:\n${lista}\nData: ${dia}\nHorário: ${horario}\nTotal: R$${total}`;
-    setTimeout(() => {
-      window.location.href = "https://wa.me/5527998445517?text=" + encodeURIComponent(texto);
-    }, 2500);
-
-  } catch (e) {
-    alert("Erro de conexão.");
-    btnConfirmar.textContent = "Confirmar e ir ao WhatsApp ✅";
-    btnConfirmar.disabled    = false;
-  }
-}
-
-document.getElementById("btnStep1").onclick   = () => nextStep(2);
-document.getElementById("btnStep2").onclick   = () => nextStep(3);
-document.getElementById("btnStep3").onclick   = () => nextStep(4);
-document.getElementById("btnAgendar").onclick = mostrarResumo;
-document.getElementById("btnConfirmar").onclick = sendWhats;
-
-// ── PAINEL ADMIN ──
-(function() {
-  const siteContainer  = document.querySelector(".container");
-  const siteProgress   = document.querySelector(".progress-bar");
-  const siteHeader     = document.querySelector("header");
-  const siteFooter     = document.querySelector("footer");
-  const adminPanel     = document.getElementById("adminPanel");
-  const modalLogin     = document.getElementById("modalAdminLogin");
-
-  function mostrarPainel() {
-    siteContainer.style.display = "none";
-    siteProgress.style.display  = "none";
-    siteHeader.style.display    = "none";
-    siteFooter.style.display    = "none";
-    adminPanel.style.display    = "block";
-    modalLogin.classList.remove("open");
-  }
-
-  function esconderPainel() {
-    siteContainer.style.display = "";
-    siteProgress.style.display  = "";
-    siteHeader.style.display    = "";
-    siteFooter.style.display    = "";
-    adminPanel.style.display    = "none";
-  }
-
-  // Auth state
-  onAuthStateChanged(auth, user => {
-    if (user) mostrarPainel();
-    else esconderPainel();
-  });
-
-  // Abrir modal login
-  document.getElementById("btnAdminGear").onclick = () => {
-    document.getElementById("adminLoginErr").style.display = "none";
-    document.getElementById("adminEmail").value  = "";
-    document.getElementById("adminSenha").value  = "";
-    modalLogin.classList.add("open");
-  };
-  document.getElementById("btnFecharLogin").onclick = () => modalLogin.classList.remove("open");
-  modalLogin.addEventListener("click", e => { if (e.target === modalLogin) modalLogin.classList.remove("open"); });
-
-  // Login
-  document.getElementById("btnAdminEntrar").onclick = async () => {
-    const email = document.getElementById("adminEmail").value.trim();
-    const senha  = document.getElementById("adminSenha").value;
-    const errEl  = document.getElementById("adminLoginErr");
-    const btn    = document.getElementById("btnAdminEntrar");
-    errEl.style.display = "none";
-    btn.textContent = "Entrando...";
-    btn.disabled    = true;
-    try {
-      await signInWithEmailAndPassword(auth, email, senha);
-      // onAuthStateChanged cuida do resto
-    } catch {
-      errEl.style.display = "block";
-      btn.textContent = "Entrar";
-      btn.disabled    = false;
-    }
-  };
-
-  // Sair
-  document.getElementById("btnAdminSair").onclick = () => signOut(auth);
-
-  // Tabs
-  document.querySelectorAll(".admin-tab").forEach(tab => {
-    tab.onclick = () => {
-      document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
-      document.querySelectorAll(".admin-aba").forEach(a => a.classList.remove("active"));
-      tab.classList.add("active");
-      document.getElementById("aba" + tab.dataset.aba.charAt(0).toUpperCase() + tab.dataset.aba.slice(1)).classList.add("active");
-    };
-  });
-
-  // Converte "2026-04-08" → "TER 8/4/2026" (mesmo formato do agendamento)
-  const _nomesDia = ["DOM","SEG","TER","QUA","QUI","SEX","SAB"];
-  function dateInputToDiaStr(val) {
-    if (!val) return "";
-    const [ano, mes, d] = val.split("-").map(Number);
-    const dt = new Date(ano, mes - 1, d);
-    return `${_nomesDia[dt.getDay()]} ${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()}`;
-  }
-
-  // Aba 1 — buscar agendamentos por data
-  async function carregarAgendamentos(diaStr) {
-    const lista    = document.getElementById("adminListaAgendamentos");
-    const contador = document.getElementById("adminContador");
-    lista.innerHTML    = '<div class="admin-loading">⏳ Carregando...</div>';
-    contador.style.display = "none";
-
-    try {
-      const q    = query(collection(db, "agendamento"), where("dia", "==", diaStr));
-      const snap = await getDocs(q);
-
-      if (snap.empty) {
-        lista.innerHTML = `
-          <div class="admin-vazio">
-            <span class="admin-vazio-icon">📅</span>
-            <div class="admin-vazio-texto">Nenhum agendamento para este dia</div>
-            <div class="admin-vazio-sub">Selecione uma data acima</div>
-          </div>`;
-        return;
-      }
-
-      // Ordenar por horário
-      const docs = [];
-      snap.forEach(d => docs.push({ id: d.id, ...d.data() }));
-      docs.sort((a, b) => a.horario.localeCompare(b.horario));
-
-      const totalGeral = docs.reduce((acc, d) => acc + (d.total || 0), 0);
-      contador.innerHTML = `
-        <span class="admin-badge-agend">${docs.length} agendamento${docs.length !== 1 ? "s" : ""}</span>
-        <span class="admin-badge-total">Total: R$${totalGeral}</span>
-      `;
-      contador.style.display = "flex";
-
-      lista.innerHTML = "";
-      docs.forEach(ag => {
-        const nomesSvc = Array.isArray(ag.servicos)
-          ? ag.servicos.map(s => s.nome).join(" · ")
-          : (ag.servicos || "—");
-        const badgeDia = ag.dia ? ag.dia.split(" ")[0] : "";
-
-        const card = document.createElement("div");
-        card.className = "agend-card";
-        card.id = "agcard-" + ag.id;
-        card.innerHTML = `
-          <div class="agend-card-header">
-            <div class="agend-hora">${ag.horario}</div>
-            <div class="agend-badge-dia">${badgeDia}</div>
+  </header>
+
+  <main class="jm-frame jm-main" id="bookingMain" tabindex="-1">
+    <p id="appStatus" class="jm-notice" data-tone="error" role="alert" hidden></p>
+    <div class="jm-layout">
+      <section class="jm-hero" aria-labelledby="jmHeroTitle">
+        <h2 id="jmHeroTitle">Estilo, cuidado<br> e <em>atitude.</em></h2>
+        <p>Escolha seus serviços e reserve um horário na JM Barbearia.</p>
+        <a class="jm-button jm-button-primary" id="jmHeroAgendar" href="#bookingMain"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>Agendar agora</a>
+      </section>
+      <div class="jm-content">
+        <nav id="bookingProgress" aria-label="Etapas da reserva">
+          <ol class="jm-progress">
+            <li id="prog1" aria-current="step"><span aria-hidden="true">1</span> Serviços</li>
+            <li id="prog2"><span aria-hidden="true">2</span> Data e hora</li>
+            <li id="prog3"><span aria-hidden="true">3</span> Revisão</li>
+          </ol>
+        </nav>
+        <section id="step1" aria-labelledby="servicosTitle">
+          <div class="jm-title">
+            <h1 id="servicosTitle" tabindex="-1"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h1m3 0h1m3 0h1"/></svg>Agende seu horário</h1>
+            <p>Escolha um ou mais serviços para o seu atendimento.</p>
           </div>
-          <div class="agend-nome">👤 ${ag.cliente}</div>
-          <div class="agend-servicos">${nomesSvc}</div>
-          <div class="agend-card-footer">
-            <div class="agend-total">R$${ag.total || 0}</div>
-            <button class="btn-cancel-agend" data-id="${ag.id}">Cancelar</button>
+          <nav id="categoriasPublicas" class="jm-chips" aria-label="Categorias de serviços" hidden></nav>
+          <p id="catalogoStatus" class="jm-notice" role="status" hidden></p>
+          <button type="button" class="jm-button jm-button-outline" id="btnRecarregarCatalogo" hidden>Tentar novamente</button>
+          <div id="catalogoSkeleton" class="jm-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div id="catalogoServicos" aria-busy="true"></div>
+        </section>
+
+        <section id="step2" aria-labelledby="horariosTitle" hidden>
+          <button type="button" class="jm-button jm-button-text jm-back" id="btnVoltarServicos">← Serviços</button>
+          <div class="jm-title">
+            <h1 id="horariosTitle" tabindex="-1">Data e hora</h1>
+            <p>Selecione um dia para consultar os horários da sua combinação.</p>
           </div>
-        `;
-        lista.appendChild(card);
-      });
+          <p class="jm-small jm-muted jm-time-selection" id="selecaoHorarios"></p>
+          <div class="jm-calendar">
+            <h2 class="jm-heading">Escolha a data</h2>
+            <div id="dias" class="jm-dates" aria-label="Datas de atendimento" role="group"></div>
+            <p id="avisoSabado" class="jm-muted jm-small" hidden>Sábado tem atendimento presencial por ordem de chegada até 16h.</p>
+          </div>
+          <div class="jm-calendar jm-times">
+            <h2 class="jm-heading">Escolha o horário</h2>
+            <p id="msgEsgotado" class="jm-notice" role="status">Selecione uma data para consultar as vagas.</p>
+            <div id="loadingHoras" class="jm-skeleton jm-skeleton-compact" aria-hidden="true" hidden><span></span><span></span><span></span></div>
+            <div id="containerHoras" class="jm-slots" aria-label="Horários do dia" role="group"></div>
+            <ul id="vagasInfo" class="jm-legend" hidden>
+              <li><span data-state="available"></span> Disponível</li>
+              <li><span data-state="occupied"></span> Reservado</li>
+              <li><span data-state="blocked"></span> Bloqueado</li>
+              <li><span data-state="unavailable"></span> Indisponível</li>
+            </ul>
+            <button id="btnRecarregarHoras" type="button" class="jm-button jm-button-outline" hidden>Tentar novamente</button>
+          </div>
+        </section>
 
-      // Cancelar individual
-      lista.querySelectorAll(".btn-cancel-agend").forEach(btn => {
-        btn.onclick = async () => {
-          if (!confirm("Cancelar este agendamento?")) return;
-          btn.textContent = "...";
-          btn.disabled    = true;
-          try {
-            await deleteDoc(doc(db, "agendamento", btn.dataset.id));
-            document.getElementById("agcard-" + btn.dataset.id)?.remove();
-            // Atualizar contador
-            const restantes = lista.querySelectorAll(".agend-card");
-            if (restantes.length === 0) {
-              lista.innerHTML = `
-                <div class="admin-vazio">
-                  <span class="admin-vazio-icon">📅</span>
-                  <div class="admin-vazio-texto">Nenhum agendamento para este dia</div>
-                </div>`;
-              contador.style.display = "none";
-            } else {
-              const novoTotal = Array.from(restantes).reduce((acc, c) => {
-                const t = parseInt(c.querySelector(".agend-total").textContent.replace("R$","")) || 0;
-                return acc + t;
-              }, 0);
-              contador.innerHTML = `
-                <span class="admin-badge-agend">${restantes.length} agendamento${restantes.length !== 1 ? "s" : ""}</span>
-                <span class="admin-badge-total">Total: R$${novoTotal}</span>
-              `;
-            }
-          } catch {
-            btn.textContent = "Cancelar";
-            btn.disabled    = false;
-            alert("Erro ao cancelar.");
-          }
-        };
-      });
+        <section id="step3" aria-labelledby="revisaoTitle" hidden>
+          <button type="button" class="jm-button jm-button-text jm-back" id="btnVoltarResumo">← Data e hora</button>
+          <div class="jm-title">
+            <h1 id="revisaoTitle" tabindex="-1">Revise sua reserva</h1>
+          </div>
+          <div class="jm-panel jm-record">
+            <dl>
+              <div><dt>Serviços</dt><dd id="resumoServicos"></dd></div>
+              <div><dt>Barbeiro</dt><dd>João (JM)</dd></div>
+              <div><dt>Data</dt><dd id="resumoDia"></dd></div>
+              <div><dt>Horário</dt><dd id="resumoHorario"></dd></div>
+              <div><dt>Duração</dt><dd id="resumoDuracao"></dd></div>
+              <div class="jm-record-total"><dt>Total</dt><dd id="resumoTotal"></dd></div>
+            </dl>
+          </div>
+          <form id="formConfirmacao" class="jm-form">
+            <label for="nome">Seu nome</label>
+            <input type="text" class="jm-input" id="nome" name="nome" autocomplete="name" required maxlength="100" placeholder="Nome e sobrenome">
+            <p id="confirmMsg" class="jm-notice" data-tone="error" role="status" hidden></p>
+            <button type="submit" id="btnConfirmar" class="jm-button jm-button-primary">Confirmar reserva <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
 
-    } catch(e) {
-      lista.innerHTML = `<div class="admin-vazio"><span class="admin-vazio-icon">⚠️</span><div class="admin-vazio-texto">Erro ao carregar agendamentos</div></div>`;
-      console.error(e);
-    }
-  }
-
-  document.getElementById("adminDataFiltro").onchange = function() {
-    const diaStr = dateInputToDiaStr(this.value);
-    if (diaStr) carregarAgendamentos(diaStr);
-  };
-
-  // ── ABA 2: BLOQUEAR HORÁRIOS ──
-  async function carregarBloqueios(diaStr) {
-    const grid = document.getElementById("adminBloqueioGrid");
-    const info = document.getElementById("adminBloqueioInfo");
-    grid.innerHTML = '<div class="admin-loading" style="grid-column:1/-1">⏳ Carregando...</div>';
-    info.style.display = "none";
-
-    try {
-      const [snapAgend, snapBloq] = await Promise.all([
-        getDocs(query(collection(db, "agendamento"), where("dia", "==", diaStr))),
-        getDocs(query(collection(db, "bloqueios"),   where("dia", "==", diaStr)))
-      ]);
-
-      const comAgendamento = new Set();
-      snapAgend.forEach(d => comAgendamento.add(d.data().horario));
-
-      // mapa horario → docId para poder deletar
-      const bloqueadosMap = {};
-      snapBloq.forEach(d => { bloqueadosMap[d.data().horario] = d.id; });
-
-      grid.innerHTML = "";
-      info.style.display = "block";
-
-      HORAS.forEach(h => {
-        const card = document.createElement("div");
-        card.className = "admin-hora-card";
-        card.dataset.hora = h;
-
-        if (comAgendamento.has(h)) {
-          card.classList.add("com-agendamento");
-          card.innerHTML = `<span>${h}</span><span class="admin-hora-sub">agendado</span>`;
-        } else if (bloqueadosMap[h]) {
-          card.classList.add("bloqueado");
-          card.innerHTML = `<span>🔒</span><span>${h}</span>`;
-          card.onclick = async () => {
-            card.style.opacity = "0.4";
-            card.style.pointerEvents = "none";
-            try {
-              await deleteDoc(doc(db, "bloqueios", bloqueadosMap[h]));
-              delete bloqueadosMap[h];
-              card.classList.remove("bloqueado");
-              card.innerHTML = `<span>${h}</span>`;
-              card.style.opacity = "";
-              card.style.pointerEvents = "";
-              card.onclick = () => bloquearHora(card, diaStr, h, bloqueadosMap);
-            } catch {
-              card.style.opacity = "";
-              card.style.pointerEvents = "";
-              alert("Erro ao desbloquear.");
-            }
-          };
-        } else {
-          card.innerHTML = `<span>${h}</span>`;
-          card.onclick = () => bloquearHora(card, diaStr, h, bloqueadosMap);
-        }
-
-        grid.appendChild(card);
-      });
-    } catch(e) {
-      grid.innerHTML = '<div class="admin-vazio" style="grid-column:1/-1">Erro ao carregar.</div>';
-      console.error(e);
-    }
-  }
-
-  async function bloquearHora(card, diaStr, h, bloqueadosMap) {
-    card.style.opacity = "0.4";
-    card.style.pointerEvents = "none";
-    try {
-      const novoDoc = await addDoc(collection(db, "bloqueios"), {
-        dia: diaStr, horario: h, motivo: "bloqueado_admin"
-      });
-      bloqueadosMap[h] = novoDoc.id;
-      card.classList.add("bloqueado");
-      card.innerHTML = `<span>🔒</span><span>${h}</span>`;
-      card.style.opacity = "";
-      card.style.pointerEvents = "";
-      card.onclick = async () => {
-        card.style.opacity = "0.4";
-        card.style.pointerEvents = "none";
-        try {
-          await deleteDoc(doc(db, "bloqueios", bloqueadosMap[h]));
-          delete bloqueadosMap[h];
-          card.classList.remove("bloqueado");
-          card.innerHTML = `<span>${h}</span>`;
-          card.style.opacity = "";
-          card.style.pointerEvents = "";
-          card.onclick = () => bloquearHora(card, diaStr, h, bloqueadosMap);
-        } catch {
-          card.style.opacity = "";
-          card.style.pointerEvents = "";
-          alert("Erro ao desbloquear.");
-        }
-      };
-    } catch {
-      card.style.opacity = "";
-      card.style.pointerEvents = "";
-      alert("Erro ao bloquear.");
-    }
-  }
-
-  document.getElementById("adminDataBloqueio").onchange = function() {
-    const diaStr = dateInputToDiaStr(this.value);
-    if (diaStr) carregarBloqueios(diaStr);
-  };
-
-  // ── ABA 3: DIAS DE FOLGA ──
-  async function carregarFolgas() {
-    const lista = document.getElementById("folgaLista");
-    lista.innerHTML = '<div class="admin-loading">⏳ Carregando...</div>';
-    try {
-      const snap = await getDocs(collection(db, "folgas"));
-      if (snap.empty) {
-        lista.innerHTML = '<div class="admin-vazio">Nenhum dia de folga cadastrado.</div>';
-        return;
-      }
-      lista.innerHTML = "";
-      snap.forEach(d => renderFolgaItem(lista, d.id, d.data().data, d.data().motivo));
-    } catch(e) {
-      lista.innerHTML = '<div class="admin-vazio">Erro ao carregar folgas.</div>';
-    }
-  }
-
-  function renderFolgaItem(lista, id, dataStr, motivo) {
-    const item = document.createElement("div");
-    item.className = "folga-item";
-    item.id = "folga-" + id;
-    item.innerHTML = `
-      <div class="folga-item-info">
-        <div class="folga-data">${dataStr}</div>
-        <div class="folga-motivo">${motivo || "—"}</div>
+        <section id="telaSuccesso" aria-labelledby="sucessoTitle" hidden>
+          <div id="sucessoMark" class="jm-success-mark" aria-hidden="true"><span></span></div>
+          <div class="jm-title">
+            <h1 id="sucessoTitle" tabindex="-1">Reserva confirmada</h1>
+          </div>
+          <div class="jm-panel jm-record">
+            <dl>
+              <div><dt>Nome</dt><dd id="sucessoNome"></dd></div>
+              <div><dt>Serviços</dt><dd id="sucessoServicos"></dd></div>
+              <div><dt>Barbeiro</dt><dd>João (JM)</dd></div>
+              <div><dt>Data</dt><dd id="sucessoDia"></dd></div>
+              <div><dt>Horário</dt><dd id="sucessoHorario"></dd></div>
+              <div><dt>Duração</dt><dd id="sucessoDuracao"></dd></div>
+              <div class="jm-record-total"><dt>Total</dt><dd id="sucessoTotal"></dd></div>
+            </dl>
+          </div>
+          <section id="comprovantePainel" class="jm-panel jm-receipt" aria-labelledby="comprovanteTitle">
+            <h2 class="jm-heading" id="comprovanteTitle">Comprovante de cancelamento</h2>
+            <p>Guarde o código em privado. Se precisar cancelar, use <strong>Cancelar reserva</strong> e cole o comprovante.</p>
+            <textarea id="comprovante" class="jm-input jm-code" rows="3" readonly spellcheck="false" aria-label="Código do comprovante"></textarea>
+            <div class="jm-actions">
+              <button type="button" class="jm-button jm-button-primary" id="copiarComprovante">Copiar</button>
+              <button type="button" class="jm-button jm-button-outline" id="guardarComprovante">Baixar</button>
+            </div>
+            <p id="comprovanteMsg" class="jm-small" role="status"></p>
+          </section>
+          <div class="jm-actions jm-success-actions">
+            <a class="jm-button jm-button-outline" id="abrirWhatsApp" target="_blank" rel="noopener noreferrer">Abrir WhatsApp <span aria-hidden="true">↗</span></a>
+            <button type="button" class="jm-button jm-button-text" id="btnNovoAgendamento">Novo agendamento</button>
+          </div>
+        </section>
       </div>
-      <button class="btn-cancel-agend" data-id="${id}">Remover</button>
-    `;
-    item.querySelector("button").onclick = async (e) => {
-      const btn = e.currentTarget;
-      btn.textContent = "...";
-      btn.disabled = true;
-      try {
-        await deleteDoc(doc(db, "folgas", btn.dataset.id));
-        document.getElementById("folga-" + btn.dataset.id)?.remove();
-        if (!document.getElementById("folgaLista").querySelector(".folga-item")) {
-          document.getElementById("folgaLista").innerHTML =
-            '<div class="admin-vazio">Nenhum dia de folga cadastrado.</div>';
-        }
-      } catch {
-        btn.textContent = "Remover";
-        btn.disabled = false;
-        alert("Erro ao remover.");
-      }
-    };
-    lista.appendChild(item);
-  }
 
-  document.getElementById("btnAdicionarFolga").onclick = async () => {
-    const dataVal   = document.getElementById("folgaData").value;
-    const motivoVal = document.getElementById("folgaMotivo").value.trim();
-    if (!dataVal) { alert("Selecione uma data."); return; }
-    const diaStr = dateInputToDiaStr(dataVal);
-    const btn    = document.getElementById("btnAdicionarFolga");
-    btn.textContent = "Salvando...";
-    btn.disabled    = true;
-    try {
-      const novoDoc = await addDoc(collection(db, "folgas"), {
-        data: diaStr, motivo: motivoVal || "Folga"
-      });
-      document.getElementById("folgaData").value   = "";
-      document.getElementById("folgaMotivo").value = "";
-      const lista = document.getElementById("folgaLista");
-      if (lista.querySelector(".admin-vazio")) lista.innerHTML = "";
-      renderFolgaItem(lista, novoDoc.id, diaStr, motivoVal || "Folga");
-    } catch {
-      alert("Erro ao salvar folga.");
-    }
-    btn.textContent = "Adicionar folga";
-    btn.disabled    = false;
-  };
+      <aside class="jm-summary" id="bookingSummary" aria-label="Resumo da seleção">
+        <div class="jm-summary-inner">
+          <h2 class="jm-heading">Resumo do agendamento</h2>
+          <p id="selecaoVazia" class="jm-muted jm-small">Selecione um serviço para começar.</p>
+          <ul id="servicosResumo" class="jm-summary-list"></ul>
+          <dl class="jm-summary-meta"><div><dt>Barbeiro</dt><dd>João (JM)</dd></div><div><dt>Data</dt><dd id="summaryDate">A escolher</dd></div><div><dt>Horário</dt><dd id="summaryTime">A escolher</dd></div></dl>
+          <div class="jm-summary-total">
+            <span class="jm-total-label">Total</span>
+            <strong id="totalValor">R$ 0,00</strong>
+            <span id="duracaoValor">0 min</span>
+          </div>
+          <button type="button" class="jm-button jm-button-primary" id="btnStep2" disabled>Escolher data e hora <span aria-hidden="true">→</span></button>
+          <button type="button" class="jm-button jm-button-primary" id="btnAgendar" hidden disabled>Revisar reserva <span aria-hidden="true">→</span></button>
+          <button type="button" class="jm-button jm-button-text jm-summary-edit" id="editarSelecao" hidden>Editar serviços</button>
+        </div>
+        <section class="jm-side-panel" aria-labelledby="sideTimesTitle"><h2 class="jm-heading" id="sideTimesTitle">Horários disponíveis</h2><p class="jm-muted jm-small" id="sideTimesStatus">Escolha os serviços e uma data para consultar os horários.</p><div id="sideTimes" class="jm-slots jm-side-slots" role="group" aria-label="Horários disponíveis no resumo"></div></section>
+        <section class="jm-side-panel jm-help" aria-labelledby="sideHelpTitle"><h2 class="jm-heading" id="sideHelpTitle">Precisa cancelar?</h2><p class="jm-muted jm-small">Use o comprovante recebido ao confirmar sua reserva.</p><a href="#modalCancelamento" id="sideCancelLink">Cancelar com comprovante</a></section>
+      </aside>
+    </div>
+  </main>
 
-  // Carrega folgas ao abrir a aba
-  document.querySelector('[data-aba="folgas"]').addEventListener("click", carregarFolgas);
-})();
+  <footer class="jm-footer" id="jmContato">
+    <div class="jm-frame jm-footer-inner">
+      <span>JM Barbearia</span>
+      <a class="jm-button jm-button-text" id="jmContactWhatsApp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <button type="button" class="jm-button jm-button-text" id="btnAdminGear" disabled>Painel do barbeiro</button>
+    </div>
+  </footer>
 
-// ── MODAL CANCELAMENTO ──
-(function() {
-  const modal      = document.getElementById("modalCancelamento");
-  const selHorario = document.getElementById("cancelHorario");
-  const selDia     = document.getElementById("cancelDia");
+  <dialog id="sairComprovante" class="jm-dialog" aria-labelledby="sairComprovanteTitle" aria-describedby="sairComprovanteTexto">
+    <div class="jm-dialog-header"><h2 class="jm-heading" id="sairComprovanteTitle">Já guardou seu comprovante?</h2></div>
+    <p id="sairComprovanteTexto">Guarde o comprovante para cancelar a reserva, se precisar. Ao sair desta tela, o código não poderá ser recuperado aqui.</p>
+    <div class="jm-actions">
+      <button type="button" class="jm-button jm-button-primary" id="voltarComprovante">Voltar ao comprovante</button>
+      <button type="button" class="jm-button jm-button-outline" id="seguirSemComprovante">Ir para serviços</button>
+    </div>
+  </dialog>
 
-  // Popula select de horários (09:00–21:00)
-  for (let h = 9; h <= 21; h++) {
-    const opt = document.createElement("option");
-    opt.value = opt.textContent = h.toString().padStart(2,"0") + ":00";
-    selHorario.appendChild(opt);
-  }
+  <dialog id="modalCancelamento" class="jm-dialog" aria-labelledby="cancelTitle">
+    <div class="jm-dialog-header">
+      <h2 class="jm-heading" id="cancelTitle">Cancelar reserva</h2>
+      <button type="button" class="jm-button jm-button-text jm-close" id="btnFecharModal" aria-label="Fechar cancelamento">×</button>
+    </div>
+    <form id="formCancelamento" class="jm-form">
+      <div id="cancelEntrada">
+        <label for="cancelComprovante">Comprovante de cancelamento</label>
+        <textarea id="cancelComprovante" class="jm-input jm-code" rows="3" required maxlength="130" spellcheck="false" autocomplete="off" placeholder="Cole o código recebido na confirmação"></textarea>
+        <p class="jm-muted jm-small">Para reservas antigas sem comprovante, fale com o barbeiro.</p>
+      </div>
+      <div id="cancelRevisao" hidden>
+        <p id="cancelAviso" tabindex="-1">O horário da reserva de <strong id="cancelData"></strong> será liberado assim que você confirmar.</p>
+      </div>
+      <p class="jm-notice" id="cancelMsg" role="status" hidden></p>
+      <div class="jm-actions">
+        <button type="submit" class="jm-button jm-button-primary" id="btnRevisarCancelamento">Revisar cancelamento</button>
+        <button type="button" class="jm-button jm-button-danger" id="btnConfirmarCancelamento" hidden>Cancelar reserva</button>
+        <button type="button" class="jm-button jm-button-outline" id="btnVoltarCancelamento" hidden>Voltar</button>
+      </div>
+    </form>
+  </dialog>
+</div>
 
-  // Popula select de dias (mesma lógica do gerarDias)
-  const _diasSem = ["DOM","SEG","TER","QUA","QUI","SEX","SAB"];
-  const _meses   = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-  (() => {
-    let agora = new Date();
-    let utc   = agora.getTime() + (agora.getTimezoneOffset() * 60000);
-    let data  = new Date(utc + (3600000 * -3));
-    let count = 0;
-    while (count < 7) {
-      const d = data.getDay();
-      if (d >= 1 && d <= 6) {
-        const numDia  = data.getDate();
-        const numMes  = data.getMonth() + 1;
-        const numAno  = data.getFullYear();
-        const nomeDia = _diasSem[d];
-        const nomeMes = _meses[data.getMonth()];
-        const valor   = `${nomeDia} ${numDia}/${numMes}/${numAno}`;
-        const opt = document.createElement("option");
-        opt.value = valor;
-        opt.textContent = `${nomeDia} ${numDia} ${nomeMes}`;
-        selDia.appendChild(opt);
-        count++;
-      }
-      data.setDate(data.getDate() + 1);
-    }
-  })();
+<dialog id="modalAdminLogin" class="jm-admin ad-dialog ad-login" aria-labelledby="adminLoginTitle">
+  <div class="ad-login-brand"><span class="ad-monogram" aria-hidden="true">JM</span><span>JM Barbearia</span></div>
+  <div class="ad-login-body">
+    <button type="button" class="ad-button ad-icon-button ad-close" id="btnFecharLogin" aria-label="Fechar acesso">×</button>
+    <h2 id="adminLoginTitle">Painel do barbeiro</h2>
+    <p class="ad-muted">Entre com sua conta para gerenciar a barbearia.</p>
+    <form id="formAdminLogin" class="ad-form">
+      <label class="ad-field">E-mail<input class="ad-control" type="email" id="adminEmail" required autocomplete="username"></label>
+      <label class="ad-field">Senha<input class="ad-control" type="password" id="adminSenha" required autocomplete="current-password"></label>
+      <p class="ad-notice" data-tone="error" role="status" id="adminLoginErr" hidden></p>
+      <button class="ad-button ad-primary" id="btnAdminEntrar" type="submit">Entrar no painel</button>
+    </form>
+  </div>
+</dialog>
 
-  // Abrir / fechar modal
-  document.getElementById("linkCancelar").onclick = (e) => {
-    e.preventDefault();
-    resetModal();
-    modal.classList.add("open");
-  };
-  document.getElementById("btnFecharModal").onclick = () => modal.classList.remove("open");
-  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+<div id="adminPanel" class="jm-admin ad-shell" hidden>
+  <a href="#adminTitle" class="ad-skip">Ir para a área de trabalho</a>
+  <header class="ad-topbar">
+    <div class="ad-top-brand"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="25" r="4"/><circle cx="25" cy="25" r="4"/><path d="m10 22 17-19-7 13M22 22 5 3l7 13"/></svg><span><b>JM</b> Barbearia</span></div>
+    <span class="ad-top-context">Painel do Administrador</span>
+    <label class="ad-overview-search" id="adminBuscaVisaoWrap" hidden><span class="ad-sr-only">Buscar nas reservas e serviços de hoje</span><input class="ad-control" type="search" id="adminBuscaVisao" placeholder="Buscar nas reservas e serviços de hoje"></label>
+    <div class="ad-session"><p id="adminSessao"></p><button type="button" class="ad-button ad-logout" id="btnAdminSair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v14h-5M4 12h11m-4-4 4 4-4 4"/></svg>Sair</button></div>
+  </header>
+  <aside class="ad-sidebar">
+    <nav class="ad-nav" aria-label="Painel do barbeiro">
+      <button type="button" data-aba="visao" data-title="Visão geral" aria-controls="abaVisao" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3Z"/></svg>Visão geral</button>
+      <button type="button" data-aba="agendamentos" data-title="Agenda" aria-controls="abaAgendamentos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h3"/></svg>Agenda</button>
+      <button type="button" data-aba="servicos" data-title="Serviços" aria-controls="abaServicos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M8 4v4m8 2v4m-8 2v4"/></svg>Serviços</button>
+      <button type="button" data-aba="bloqueios" data-title="Bloqueios" aria-controls="abaBloqueios"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m6.5 17.5 11-11"/></svg>Bloqueios</button>
+      <button type="button" data-aba="folgas" data-title="Folgas" aria-controls="abaFolgas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 15.1A8.7 8.7 0 0 1 8.9 3.4 8.7 8.7 0 1 0 20.6 15.1Z"/></svg>Folgas</button>
+    </nav>
+  </aside>
 
-  function resetModal() {
-    document.getElementById("cancelNome").value        = "";
-    document.getElementById("cancelMsg").style.display    = "none";
-    document.getElementById("cancelResult").style.display = "none";
-    document.getElementById("btnBuscarAgendamento").disabled = false;
-    document.getElementById("btnBuscarAgendamento").textContent = "Buscar agendamento";
-  }
+  <main class="ad-main">
+    <div class="ad-page-head">
+      <div><h1 id="adminTitle" tabindex="-1">Agenda</h1><p id="adminSubtitle" class="ad-muted">Veja os atendimentos e a disponibilidade do dia.</p></div>
+      <button type="button" class="ad-button ad-primary" id="btnNovoServico" hidden><span aria-hidden="true">+</span> Novo serviço</button>
+    </div>
+    <div class="ad-feedback" id="adminFeedback" hidden>
+      <p id="adminStatus" class="ad-notice" role="status"></p>
+      <button type="button" class="ad-button ad-secondary" id="btnAdminRetry" hidden>Tentar novamente</button>
+    </div>
 
-  function showMsg(texto, tipo) {
-    const el = document.getElementById("cancelMsg");
-    el.textContent   = texto;
-    el.className     = "cancel-msg " + tipo;
-    el.style.display = "block";
-  }
+    <section id="abaVisao" class="ad-overview" aria-labelledby="adminTitle" hidden></section>
+    <section id="abaAgendamentos" aria-labelledby="adminTitle" class="ad-agenda" hidden>
+      <div class="ad-surface ad-day">
+        <div class="ad-section-head">
+          <div><h2>Atendimentos do dia</h2><p id="adminDiaSelecionado" class="ad-muted"></p></div>
+          <div class="ad-day-controls">
+            <button type="button" id="adminDiaAnterior" class="ad-button ad-secondary ad-icon-button" aria-label="Dia anterior">‹</button>
+            <button type="button" id="adminHoje" class="ad-button ad-secondary">Hoje</button>
+            <button type="button" id="adminDiaSeguinte" class="ad-button ad-secondary ad-icon-button" aria-label="Próximo dia">›</button>
+          </div>
+          <a class="ad-calendar-link ad-button ad-tertiary" href="#adminCalendarioTitle">Abrir calendário</a>
+        </div>
+        <p id="adminDiaRestricao" class="ad-notice" data-tone="note" hidden></p>
+        <p id="adminContador" class="ad-day-count" hidden></p>
+        <ul id="adminListaAgendamentos" class="ad-timeline"></ul>
+        <section class="ad-availability" id="adminFaixas" aria-labelledby="adminFaixasTitle" hidden>
+          <h3 id="adminFaixasTitle">Horários livres na grade</h3>
+          <p id="adminFaixasHint" class="ad-muted"></p>
+          <ul id="adminHorariosLivres" class="ad-time-list"></ul>
+          <h3 id="adminHoraBloqueioTitle" hidden>Bloqueios do dia</h3>
+          <ul id="adminHoraBloqueioResumo" class="ad-time-list ad-blocked-list"></ul>
+        </section>
+      </div>
+      <section id="adminCalendario" class="ad-surface ad-calendar" aria-labelledby="adminCalendarioTitle">
+        <div class="ad-section-head"><h2 id="adminCalendarioTitle" tabindex="-1">Calendário</h2></div>
+        <div class="ad-month-head">
+          <span id="adminMes" aria-live="polite"></span>
+          <div class="ad-day-controls">
+            <button type="button" id="adminMesAnterior" class="ad-button ad-secondary ad-icon-button" aria-label="Mês anterior">‹</button>
+            <button type="button" id="adminMesSeguinte" class="ad-button ad-secondary ad-icon-button" aria-label="Próximo mês">›</button>
+          </div>
+        </div>
+        <div class="ad-week" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+        <div id="adminMesDias" class="ad-week ad-calendar-days" role="group" aria-label="Dias do mês"></div>
+        <ul class="ad-calendar-legend" aria-hidden="true"><li>Hoje</li><li>Data selecionada</li></ul>
+        <label class="ad-field ad-calendar-jump">Ir para a data<input class="ad-control" type="date" id="adminDataFiltro" min="0001-01-01" max="9999-12-31" required></label>
+      </section>
+    </section>
 
-  let docIdParaCancelar = null;
+    <section id="abaServicos" aria-labelledby="adminTitle" class="ad-surface" hidden>
+      <div class="ad-section-head ad-catalog-tools">
+        <label class="ad-field">Buscar por nome<input class="ad-control" type="search" id="buscaServicosAdmin" placeholder="Ex.: corte social"></label>
+        <label class="ad-field" for="filtroCategoriaServicos">Categoria<select class="ad-control" id="filtroCategoriaServicos"><option value="">Todas as categorias</option></select></label>
+      </div>
+      <div class="ad-catalog-head" aria-hidden="true"><span>Serviço</span><span>Preço / duração</span><span>Visibilidade</span><span></span></div>
+      <ul id="listaServicosAdmin" class="ad-list"></ul>
+    </section>
 
-  // Buscar agendamento
-  document.getElementById("btnBuscarAgendamento").onclick = async () => {
-    const nomeVal    = document.getElementById("cancelNome").value.trim();
-    const horarioVal = selHorario.value;
-    const diaVal     = selDia.value;
+    <section id="abaBloqueios" aria-labelledby="adminTitle" class="ad-surface ad-restrictions" hidden>
+      <div class="ad-section-head">
+        <label class="ad-field">Data dos bloqueios<input class="ad-control" type="date" id="adminDataBloqueio" min="0001-01-01" max="9999-12-31" required></label>
+      </div>
+      <p id="adminBloqueioInfo" class="ad-notice" data-tone="note" hidden></p>
+      <div id="adminBloqueioGrid" class="ad-block-grid"></div>
+    </section>
 
-    if (!nomeVal) { showMsg("Digite seu nome completo.", "erro"); return; }
+    <section id="abaFolgas" aria-labelledby="adminTitle" class="ad-leave" hidden>
+      <div class="ad-surface">
+        <div class="ad-section-head"><h2>Nova folga</h2></div>
+        <form id="formFolga" class="ad-form ad-padded-form">
+          <label class="ad-field">Data da folga<input class="ad-control" type="date" id="folgaData" min="0001-01-01" max="9999-12-31" required></label>
+          <label class="ad-field" for="folgaMotivo">Motivo (opcional)<input class="ad-control" type="text" id="folgaMotivo" maxlength="160" placeholder="Ex.: feriado"></label>
+          <button type="submit" class="ad-button ad-primary" id="btnAdicionarFolga">Adicionar folga</button>
+        </form>
+      </div>
+      <div class="ad-surface">
+        <div class="ad-section-head"><h2>Folgas cadastradas</h2></div>
+        <ul id="folgaLista" class="ad-list"></ul>
+      </div>
+    </section>
+  </main>
 
-    document.getElementById("cancelMsg").style.display    = "none";
-    document.getElementById("cancelResult").style.display = "none";
-    docIdParaCancelar = null;
+  <dialog id="modalServico" class="ad-dialog ad-drawer" aria-labelledby="servicoFormularioTitulo">
+    <div class="ad-drawer-head"><h2 id="servicoFormularioTitulo" tabindex="-1">Novo serviço</h2><button type="button" class="ad-button ad-secondary ad-icon-button" id="btnFecharServico" aria-label="Fechar formulário">×</button></div>
+    <form id="formServico" class="ad-form ad-drawer-form">
+      <input type="hidden" id="servicoId">
+      <label class="ad-field">Nome<input class="ad-control" id="servicoNome" required maxlength="100"></label>
+      <label class="ad-field">Descrição (opcional)<textarea class="ad-control" id="servicoDescricao" rows="3" maxlength="500"></textarea></label>
+      <label class="ad-field" for="servicoCategoria">Categoria<input class="ad-control" id="servicoCategoria" list="categoriasServicos" required maxlength="80" aria-describedby="servicoCategoriaHint"></label>
+      <small id="servicoCategoriaHint" class="ad-muted">Escolha uma categoria ou digite um novo nome.</small>
+      <datalist id="categoriasServicos"></datalist>
+      <div class="ad-form-pair">
+        <label class="ad-field">Preço (R$)<input class="ad-control" id="servicoPreco" inputmode="decimal" required placeholder="0,00"></label>
+        <label class="ad-field">Duração (min)<input class="ad-control" id="servicoDuracao" type="number" min="1" max="780" required></label>
+      </div>
+      <small class="ad-muted">Categorias e durações são provisórias nesta homologação.</small>
+      <label class="ad-field">Ordem de exibição<input class="ad-control" id="servicoOrdem" type="number" min="0" max="1000000" value="160" required></label>
+      <label class="ad-check"><input id="servicoAtivo" type="checkbox" checked> Mostrar no agendamento</label>
+      <p id="servicoStatus" class="ad-notice" data-tone="error" role="status" hidden></p>
+      <div class="ad-drawer-actions">
+        <button type="button" id="btnCancelarEdicao" class="ad-button ad-secondary">Cancelar</button>
+        <button type="submit" class="ad-button ad-primary" id="btnSalvarServico">Salvar serviço</button>
+      </div>
+    </form>
+  </dialog>
 
-    const btn = document.getElementById("btnBuscarAgendamento");
-    btn.textContent = "Buscando...";
-    btn.disabled    = true;
+  <dialog id="adminConfirmacao" class="ad-dialog ad-confirm" aria-labelledby="adminConfirmTitle" aria-describedby="adminConfirmText">
+    <form method="dialog" class="ad-form">
+      <h2 id="adminConfirmTitle">Confirmar alteração</h2>
+      <p id="adminConfirmText"></p>
+      <div class="ad-dialog-actions">
+        <button class="ad-button ad-secondary" value="back" autofocus>Voltar</button>
+        <button class="ad-button ad-danger" value="confirm" id="adminConfirmAction">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+</div>
 
-    try {
-      const q    = query(
-        collection(db, "agendamento"),
-        where("cliente",  "==", nomeVal),
-        where("horario",  "==", horarioVal),
-        where("dia",      "==", diaVal)
-      );
-      const snap = await getDocs(q);
-
-      if (snap.empty) {
-        showMsg("Agendamento não encontrado. Verifique os dados.", "erro");
-      } else {
-        const docSnap = snap.docs[0];
-        docIdParaCancelar = docSnap.id;
-        const d = docSnap.data();
-        const nomesSvc = Array.isArray(d.servicos)
-          ? d.servicos.map(s => s.nome).join(", ")
-          : (d.servicos || "—");
-
-        document.getElementById("cancelResNome").textContent     = d.cliente;
-        document.getElementById("cancelResServicos").textContent = nomesSvc;
-        document.getElementById("cancelResDia").textContent      = d.dia;
-        document.getElementById("cancelResHorario").textContent  = d.horario;
-        document.getElementById("cancelResTotal").textContent    = "R$" + (d.total || 0);
-
-        document.getElementById("cancelResult").style.display = "block";
-        document.getElementById("btnConfirmarCancelamento").disabled    = false;
-        document.getElementById("btnConfirmarCancelamento").textContent = "Confirmar cancelamento";
-      }
-    } catch(e) {
-      showMsg("Erro de conexão. Tente novamente.", "erro");
-    }
-
-    btn.textContent = "Buscar agendamento";
-    btn.disabled    = false;
-  };
-
-  // Confirmar cancelamento
-  document.getElementById("btnConfirmarCancelamento").onclick = async () => {
-    if (!docIdParaCancelar) return;
-    const btn = document.getElementById("btnConfirmarCancelamento");
-    btn.textContent = "Cancelando...";
-    btn.disabled    = true;
-
-    try {
-      await deleteDoc(doc(db, "agendamento", docIdParaCancelar));
-      document.getElementById("cancelResult").style.display = "none";
-      showMsg("✅ Agendamento cancelado com sucesso!", "ok");
-      docIdParaCancelar = null;
-    } catch(e) {
-      showMsg("Erro ao cancelar. Tente novamente.", "erro");
-      btn.textContent = "Confirmar cancelamento";
-      btn.disabled    = false;
-    }
-  };
-})();
-</script>
+<script type="module" src="./frontend/main.mjs"></script>
 
 </body>
 </html>

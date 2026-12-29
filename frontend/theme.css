@@ -1,0 +1,69 @@
+@font-face {
+  font-family: "JM Serif";
+  src: url("./fonts/instrument-serif.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JM Inter";
+  src: url("./fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --jm-scene: url("./assets/jm-cenario.webp");
+  --lux-obsidian: #0d0b09;
+  --lux-midnight: #181613;
+  --lux-graphite: #272420;
+  --lux-champagne: #d5a54d;
+  --lux-soft-gold: #f2d78d;
+  --lux-platinum: #c8c2b8;
+  --lux-ivory: #f7f3ed;
+  --lux-white: #fff;
+  --lux-ambient-gold: 213 165 77;
+  --lux-ambient-slate: 120 126 125;
+
+  --lux-field: #171513;
+  --lux-control: #908579;
+  --lux-line: rgb(235 221 195 / .18);
+  --lux-edge: rgb(235 221 195 / .32);
+  --lux-gold-edge: rgb(233 198 109 / .55);
+  --lux-selected: #3a2d1d;
+  --lux-gold-veil: rgb(213 165 77 / .15);
+  --lux-glass: rgb(23 22 21 / .85);
+  --lux-glass-dock: rgb(32 26 21 / .96);
+  --lux-glass-dense: rgb(29 26 23 / .95);
+  --lux-glass-fallback: #211e1a;
+  --lux-dialog-fill: #24201b;
+  --lux-reflection: linear-gradient(156deg, rgb(242 230 211 / .15), rgb(242 230 211 / .045) 25%, transparent 51%);
+  --lux-glass-highlight: radial-gradient(ellipse at 73% 108%, rgb(218 152 60 / .20), transparent 64%);
+  --lux-sheen: linear-gradient(125deg, #b78132, #d9ad5b 24%, var(--lux-soft-gold) 52%, #d5a54d 78%, #b27d34);
+  --lux-panel-rim: inset 0 1px rgb(255 238 213 / .16), inset 0 -1px rgb(211 151 64 / .14);
+  --lux-shadow-surface: 0 12px 36px rgb(0 0 0 / .35);
+  --lux-shadow-dock: 0 -8px 28px rgb(0 0 0 / .40);
+  --lux-shadow-overlay: 0 24px 64px rgb(0 0 0 / .58);
+  --lux-backdrop: rgb(8 6 5 / .76);
+
+  --lux-success: #9ad9b6;
+  --lux-success-bg: #20372e;
+  --lux-warning: #edc98a;
+  --lux-error: #ffaaa2;
+  --lux-error-bg: #3b252a;
+  --lux-focus: 2px solid var(--lux-soft-gold);
+  --lux-motion: 160ms ease-out;
+  --lux-blur: blur(14px);
+  --lux-blur-compact: blur(6px);
+
+  --lux-serif: "JM Serif", Georgia, serif;
+  --lux-sans: "JM Inter", system-ui, sans-serif;
+  --lux-s1: 4px;
+  --lux-s2: 8px;
+  --lux-s3: 12px;
+  --lux-s4: 16px;
+  --lux-s5: 24px;
+  --lux-s6: 32px;
+  --lux-s7: 48px;
+  --lux-r-control: 8px;
+  --lux-r-surface: 12px;
+}

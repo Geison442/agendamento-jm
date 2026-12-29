@@ -1,0 +1,16 @@
+/node_modules/
+/firebase-debug.log*
+/firestore-debug.log*
+/ui-debug.log*
+/.secret.local
+/.env.local
+/test-results/
+/playwright-report/
+/evidencias/etapa-3.1/
+/evidencias/etapa-3.2/
+/evidencias/etapa-3.3/
+/evidencias/etapa-4.0/
+/evidencias/etapa-4.0.1/
+/evidencias/etapa-4.0.2/
+/evidencias/spark/
+/dist/

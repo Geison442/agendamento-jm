@@ -1,0 +1,294 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
+    function enabled() {
+      return get(/databases/$(database)/documents/config/agenda).data.enabled == true;
+    }
+
+    function agendaPath(date) {
+      return /databases/$(database)/documents/agendaDias/$(date);
+    }
+
+    function bookingPath(id) {
+      return /databases/$(database)/documents/agendamento/$(id);
+    }
+
+    function dayOffPath(date) {
+      return /databases/$(database)/documents/folgas/$(date);
+    }
+
+    function exactKeys(value, keys) {
+      return value is map && value.keys().toSet() == keys.toSet();
+    }
+
+    function bookingId(id) {
+      return id is string && id.matches('^[a-f0-9]{64}$');
+    }
+
+    function legacyId(id) {
+      return id is string && id.matches('^[A-Za-z0-9_-]{1,128}$');
+    }
+
+    function startIsValid(value) {
+      return value is int && value >= 540 && value <= 1260 && value % 60 == 0;
+    }
+
+    function proofAccount(id) {
+      return request.auth != null && bookingId(id)
+        && request.auth.token.email == id + '@reserva.invalid'
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+
+    function ownsBooking(id, booking) {
+      return proofAccount(id) && booking.ownerUid == request.auth.uid;
+    }
+
+    function asDay(value) {
+      return timestamp.date(value.year(), value.month(), value.day());
+    }
+
+    function twoDigits(number) {
+      return number < 10 ? '0' + string(number) : string(number);
+    }
+
+    function dateLabel(day) {
+      return string(day.year()) + '-' + twoDigits(day.month()) + '-' + twoDigits(day.day());
+    }
+
+    function publicDate(day, start) {
+      // São Paulo currently uses UTC-03. The booking horizon is in calendar days.
+      let today = asDay(request.time - duration.value(3, 'h'));
+      return day.dayOfWeek() in [2, 3, 4, 5]
+        && day >= today && day < today + duration.value(14, 'd')
+        && day + duration.value(start + 180, 'm') > request.time;
+    }
+
+    function validDay(date, day) {
+      return exactKeys(day, ['date', 'day', 'entries', 'blocks', 'off', 'lastId', 'lastStart'])
+        && day.date == date && day.day is timestamp && asDay(day.day) == day.day
+        && dateLabel(day.day) == date && day.entries is map && day.blocks is map
+        && day.off is bool && day.lastId is string && day.lastStart is int;
+    }
+
+    function emptyDay() {
+      return {'entries': {}, 'blocks': {}, 'off': false};
+    }
+
+    function freeAt(day, slot, start, end) {
+      let key = string(slot);
+      return (end <= slot || start >= day.entries.get(key, {'end': 0}).end)
+        && (end <= slot || !day.blocks.get(key, false) || start >= slot + 60);
+    }
+
+    function freeInterval(day, start, end) {
+      return freeAt(day, 540, start, end) && freeAt(day, 600, start, end)
+        && freeAt(day, 660, start, end) && freeAt(day, 720, start, end)
+        && freeAt(day, 780, start, end) && freeAt(day, 840, start, end)
+        && freeAt(day, 900, start, end) && freeAt(day, 960, start, end)
+        && freeAt(day, 1020, start, end) && freeAt(day, 1080, start, end)
+        && freeAt(day, 1140, start, end) && freeAt(day, 1200, start, end)
+        && freeAt(day, 1260, start, end);
+    }
+
+    function newEntryMatches(day, entry, booking) {
+      return booking.id == day.lastId && booking.date == day.date
+        && booking.startMinutes == day.lastStart && booking.endMinutes == entry.end
+        && booking.status == 'confirmed';
+    }
+
+    function addEntry(before, after) {
+      let key = string(after.lastStart);
+      let entry = after.entries[key];
+      let reservation = bookingPath(after.lastId);
+      return bookingId(after.lastId) && startIsValid(after.lastStart)
+        && !before.off && after.off == before.off && after.blocks == before.blocks
+        && !(key in before.entries) && after.entries.diff(before.entries).affectedKeys().hasOnly([key])
+        && exactKeys(entry, ['id', 'end']) && entry.id == after.lastId
+        && entry.end is int && entry.end > after.lastStart && entry.end <= 1320
+        && publicDate(after.day, after.lastStart) && freeInterval(before, after.lastStart, entry.end)
+        && !exists(reservation) && newEntryMatches(after, entry, getAfter(reservation).data);
+    }
+
+    function indexedDate(booking) {
+      return booking.get('sparkDate', booking.get('date', ''));
+    }
+
+    function indexedStart(booking) {
+      return booking.get('sparkStart', booking.get('startMinutes', -1));
+    }
+
+    function cancelledEntryMatches(day, before, after) {
+      return before.get('status', 'confirmed') == 'confirmed' && after.status == 'cancelled'
+        && after.cancelledAt == request.time && indexedDate(before) == day.date
+        && indexedStart(before) == day.lastStart;
+    }
+
+    function removeEntry(before, after) {
+      let key = string(after.lastStart);
+      let reservation = bookingPath(after.lastId);
+      return legacyId(after.lastId) && startIsValid(after.lastStart)
+        && after.off == before.off && after.blocks == before.blocks
+        && before.entries[key].id == after.lastId && !(key in after.entries)
+        && after.entries.diff(before.entries).affectedKeys().hasOnly([key])
+        && cancelledEntryMatches(after, get(reservation).data, getAfter(reservation).data);
+    }
+
+    function changeBlock(before, after) {
+      let key = string(after.lastStart);
+      let blocking = after.blocks.get(key, false);
+      return after.lastId == '' && startIsValid(after.lastStart)
+        && after.off == before.off && after.entries == before.entries
+        && after.blocks.diff(before.blocks).affectedKeys().hasOnly([key])
+        && (blocking == true && !(key in before.blocks)
+          && freeInterval(before, after.lastStart, after.lastStart + 60)
+          || !(key in after.blocks) && before.blocks.get(key, false) == true);
+    }
+
+    function changeDayOff(before, after) {
+      let holiday = dayOffPath(after.date);
+      return after.lastId == '' && after.lastStart == 0 && after.off != before.off
+        && after.entries == before.entries && after.blocks == before.blocks
+        && (after.off && after.entries.size() == 0 && !exists(holiday) && existsAfter(holiday)
+          || !after.off && after.entries.size() == 0 && exists(holiday) && !existsAfter(holiday));
+    }
+
+    function changeAgendaDay(before, after) {
+      return after.lastId == ''
+        ? isAdmin() && (after.lastStart == 0 ? changeDayOff(before, after) : changeBlock(before, after))
+        : (string(after.lastStart) in after.entries ? addEntry(before, after) : removeEntry(before, after));
+    }
+
+    function projectedCreate(booking) {
+      let day = agendaPath(booking.date);
+      let slot = string(booking.startMinutes);
+      let projected = getAfter(day).data;
+      return projected.lastId == booking.id && projected.lastStart == booking.startMinutes
+        && projected.entries[slot] == {'id': booking.id, 'end': booking.endMinutes}
+        && (!exists(day) || !(slot in get(day).data.entries));
+    }
+
+    function projectedCancel(booking, id) {
+      let date = indexedDate(booking);
+      let start = indexedStart(booking);
+      let day = agendaPath(date);
+      let slot = string(start);
+      let projected = getAfter(day).data;
+      return startIsValid(start) && get(day).data.entries[slot].id == id
+        && !(slot in projected.entries) && projected.lastId == id && projected.lastStart == start;
+    }
+
+    // The admin publishes bookable items with their quote units already encoded.
+    // Booking snapshots must match those authoritative items exactly.
+    function itemValue(item, selected) {
+      return item == selected ? item.quoteUnit : -1000000000000000;
+    }
+
+    function quoteValue(items, selected, ids, size) {
+      return itemValue(items[ids[0]], selected[0])
+        + (size > 1 ? itemValue(items[ids[1]], selected[1]) : 0)
+        + (size > 2 ? itemValue(items[ids[2]], selected[2]) : 0)
+        + (size > 3 ? itemValue(items[ids[3]], selected[3]) : 0)
+        + (size > 4 ? itemValue(items[ids[4]], selected[4]) : 0)
+        + (size > 5 ? itemValue(items[ids[5]], selected[5]) : 0)
+        + (size > 6 ? itemValue(items[ids[6]], selected[6]) : 0)
+        + (size > 7 ? itemValue(items[ids[7]], selected[7]) : 0)
+        + (size > 8 ? itemValue(items[ids[8]], selected[8]) : 0)
+        + (size > 9 ? itemValue(items[ids[9]], selected[9]) : 0)
+        + (size > 10 ? itemValue(items[ids[10]], selected[10]) : 0)
+        + (size > 11 ? itemValue(items[ids[11]], selected[11]) : 0)
+        + (size > 12 ? itemValue(items[ids[12]], selected[12]) : 0)
+        + (size > 13 ? itemValue(items[ids[13]], selected[13]) : 0)
+        + (size > 14 ? itemValue(items[ids[14]], selected[14]) : 0)
+        + (size > 15 ? itemValue(items[ids[15]], selected[15]) : 0)
+        + (size > 16 ? itemValue(items[ids[16]], selected[16]) : 0)
+        + (size > 17 ? itemValue(items[ids[17]], selected[17]) : 0)
+        + (size > 18 ? itemValue(items[ids[18]], selected[18]) : 0)
+        + (size > 19 ? itemValue(items[ids[19]], selected[19]) : 0)
+        + (size > 20 ? itemValue(items[ids[20]], selected[20]) : 0)
+        + (size > 21 ? itemValue(items[ids[21]], selected[21]) : 0)
+        + (size > 22 ? itemValue(items[ids[22]], selected[22]) : 0)
+        + (size > 23 ? itemValue(items[ids[23]], selected[23]) : 0)
+        + (size > 24 ? itemValue(items[ids[24]], selected[24]) : 0)
+        + (size > 25 ? itemValue(items[ids[25]], selected[25]) : 0)
+        + (size > 26 ? itemValue(items[ids[26]], selected[26]) : 0)
+        + (size > 27 ? itemValue(items[ids[27]], selected[27]) : 0)
+        + (size > 28 ? itemValue(items[ids[28]], selected[28]) : 0)
+        + (size > 29 ? itemValue(items[ids[29]], selected[29]) : 0);
+    }
+
+    function validQuote(booking) {
+      let ids = booking.serviceIds;
+      let selected = booking.serviceItems;
+      let size = ids.size();
+      let catalog = get(/databases/$(database)/documents/catalogo/ativo).data.items;
+      return ids is list && selected is list && size >= 1 && size <= 30 && size == selected.size()
+        && ids.toSet().size() == size && booking.totalPriceCents is int
+        && booking.totalPriceCents >= 0 && booking.totalPriceCents <= 300000000
+        && quoteValue(catalog, selected, ids, size)
+           == booking.totalPriceCents * 100000 + booking.endMinutes - booking.startMinutes;
+    }
+
+    function createBooking(id, booking) {
+      return enabled() && ownsBooking(id, booking)
+        && exactKeys(booking, ['id', 'ownerUid', 'date', 'startMinutes', 'endMinutes',
+          'totalPriceCents', 'serviceIds', 'serviceItems', 'status', 'cliente', 'createdAt'])
+        && booking.id == id && booking.status == 'confirmed' && booking.createdAt == request.time
+        && booking.date is string && booking.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && startIsValid(booking.startMinutes) && booking.endMinutes is int
+        && booking.endMinutes > booking.startMinutes && booking.endMinutes <= 1320
+        && booking.cliente is string && booking.cliente.size() > 0 && booking.cliente.size() <= 100
+        && validQuote(booking) && projectedCreate(booking);
+    }
+
+    match /admins/{uid} {
+      allow read, write: if false;
+    }
+
+    match /config/agenda {
+      allow get: if true;
+    }
+
+    match /catalogo/{catalog} {
+      allow get: if catalog == 'ativo' || (catalog == 'gestao' && isAdmin());
+      allow create, update: if catalog in ['ativo', 'gestao'] && isAdmin()
+        && exactKeys(request.resource.data, ['items']) && request.resource.data.items is map;
+    }
+
+    match /agendaDias/{date} {
+      allow get: if true;
+      allow create: if validDay(date, request.resource.data) && changeAgendaDay(emptyDay(), request.resource.data);
+      allow update: if validDay(date, request.resource.data) && changeAgendaDay(resource.data, request.resource.data);
+    }
+
+    match /agendamento/{id} {
+      allow get: if isAdmin() || (proofAccount(id) && (resource == null || ownsBooking(id, resource.data)));
+      allow list: if isAdmin();
+      allow create: if createBooking(id, request.resource.data);
+      allow update: if (isAdmin() || (enabled() && ownsBooking(id, resource.data)))
+        && resource.data.get('status', 'confirmed') == 'confirmed'
+        && request.resource.data.status == 'cancelled' && request.resource.data.cancelledAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'cancelledAt'])
+        && projectedCancel(resource.data, id);
+    }
+
+    match /bloqueios/{block} {
+      allow get, list: if isAdmin();
+    }
+
+    match /folgas/{date} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() && exactKeys(request.resource.data, ['date', 'motivo'])
+        && request.resource.data.date == date && request.resource.data.motivo is string
+        && request.resource.data.motivo.size() <= 160
+        && getAfter(agendaPath(date)).data.off == true
+        && (!exists(agendaPath(date)) || get(agendaPath(date)).data.off == false);
+      allow delete: if isAdmin() && get(agendaPath(date)).data.off == true
+        && getAfter(agendaPath(date)).data.off == false;
+    }
+  }
+}
