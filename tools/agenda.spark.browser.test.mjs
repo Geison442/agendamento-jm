@@ -28,9 +28,11 @@ test("reserva pública, bloqueio de duplicidade e comprovante em outro navegador
   });
   await services(page);
   await selectTime(page, nextBookable());
+  await expect(page.locator("#step3")).toContainText("Jaelson (JM)");
   await expect(page.locator("#resumoTotal")).toContainText("25,00");
   await page.locator("#btnConfirmar").evaluate(button => { button.click(); button.click(); });
   await expect(page.locator("#sucessoTitle")).toBeVisible();
+  await expect(page.locator("#telaSuccesso")).toContainText("Jaelson (JM)");
   await expect(page.locator("#sucessoHorario")).toHaveText("10:00–10:30");
   const proof = await page.locator("#comprovante").inputValue();
   expect(proof.length).toBe(119);
